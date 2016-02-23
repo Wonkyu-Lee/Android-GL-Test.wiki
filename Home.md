@@ -1,0 +1,10 @@
+# Android-GL-Test
+
+# 하고 싶은 것들
+* On-screen rendering
+* Off-screen rendering
+* 하나의 EGLContext로 여러 개의 EGLSurface에 rendering
+ * Renderer thread에서 GL rendering을 담당
+ * EGLSurface를 다른 thread에서 만들고 Renderer thread에 drawing 요청
+ * Background에서 GL로 drawing 하기
+
