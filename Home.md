@@ -8,5 +8,7 @@
  * Background에서 GL로 drawing 하기
 
 * On-screen rendering
+ * TextureView에 GL rendering
+ * SurfaceTexture가 available해지면, 
 
 * Off-screen rendering
