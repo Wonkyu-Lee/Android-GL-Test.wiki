@@ -31,5 +31,23 @@
 
 
 ### On-screen rendering
+* TextureView에 SurfaceTextureListener를 이용해서 주어지는 surface를 사용
+* Render thread에 queue를 통해 drawing 요청
+  1. 현재 surface를 make current
+  2. draw call
 
-### Off-screen rendering
+### Off-screen rendering and encoding
+* EGLConfig에 EGL_RECORDING_ANDROID이 설정되어 있어야 함
+* Encoder에서 input surface 생성
+* Render thread에 queue를 통해 drawing 요청
+  1. encoder에서 받은 surface를 make current
+  2. draw call
+
+### On-screen rendering and encoding
+* TextureView에 SurfaceTextureListener를 이용해서 주어지는 surface를 사용: drawing surface
+* EGLConfig에 EGL_RECORDING_ANDROID이 설정되어 있어야 함
+* Encoder에서 input surface 생성: encoding surface
+* Render thread에 queue를 통해 drawing 요청
+  * 방법 1: 두 번 그리기
+  * 방법 2: FBO 사용해서 texture에 한 번 그리고 여러 surface에서 사용
+  * 방법 3: drawing surface에 그리고, encoding surface에 blit (GLES3에서만 가능)
