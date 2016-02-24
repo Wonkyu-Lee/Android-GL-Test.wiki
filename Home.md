@@ -16,7 +16,7 @@
   * TextureView가 제공하는 기본 surface
 
 
-## 해결할 문제
+### 해결할 문제
 * EGLContext를 view 밖 어디에 둘지
 * EGLContext를 앱이 실행되는 동안 persistent하게 유지 가능할지
   * 일반적인 surface는 프레임워크에서 life-cycle callback을 제공하고 EGLContext도 surface life-cycle에 맞춰
