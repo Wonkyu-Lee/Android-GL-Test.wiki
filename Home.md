@@ -19,29 +19,17 @@
 ## 해결할 문제
 * EGLContext를 view 밖 어디에 둘지
 * EGLContext를 앱이 실행되는 동안 persistent하게 유지 가능할지
+  * 일반적인 surface는 프레임워크에서 life-cycle callback을 제공하고 EGLContext도 surface life-cycle에 맞춰
+    초기화, 해제하면 쉬운데 surface lifce-cycle과 독립적으로 EGLContext를 유지하기 애매함
 * GL resource 관리
   * GL activity가 stop될 때, GL resource들을 해제 시켜주는게 보통인데, 
     EGLContext를 공유하면서 background에서 돌아가는 encoder 때문에 GL resource 해제 타이밍이 애매해짐
+  * GL resource holder를 만들고 reference counting으로 관리하면 될까?
+* EGLContext의 persistency를 보장할 수 없다면 validation check 후, 복원
+  * GL resource도 복원 필요
+  * Native surface는 view에서 life-cycle callback을 제공해줌
 
-* EGLContext의 초기화, validation, 
-* Native surface는 view에서 life-cycle callback을 제공해줌
 
+### On-screen rendering
 
-### 하고 싶은 것들
-* 하나의 EGLContext로 여러 개의 EGLSurface에 rendering
-  * 목적 - GL resource들을 한 번만 로딩해서 쓰기 위해
-  * Renderer thread에서 GL rendering을 담당
-  * 다른 thread에서 만든 EGLSurface에 대한 drawing 요청을 Renderer thread가 queue로 받아서 처리
-  * RFL의 singleton 객체를 여러 thread에서 사용하면 동기화 문제 발생. ex) Matrix manager
-
-* On-screen rendering
- * TextureView에 GL rendering
- * SurfaceTexture가 available해지면, 
-
-* Off-screen rendering
-
-```java
-int getString() {
-    return 1;
-}
-```
+### Off-screen rendering
