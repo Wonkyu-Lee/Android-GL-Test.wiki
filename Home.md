@@ -42,6 +42,10 @@
 * Render thread에 queue를 통해 drawing 요청
   1. encoder에서 받은 surface를 make current
   2. draw call
+* 다른 방법들
+  * Encoder에서 input surface 받는 API 사용하는 대신 EGL pbuffer surface를 사용해서 메모리에 그리고, 이것을 encoder에 feed
+  * EGLContext를 유지하므로 FBO를 이용해 texture로 렌더링하고, 이것을 surface texture로 감싸서 encoder에 feed?
+    (이렇게 가능한지 확인 필요)
 
 ### On-screen rendering and encoding
 * TextureView에 SurfaceTextureListener를 이용해서 주어지는 surface를 사용: drawing surface
