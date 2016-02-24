@@ -1,9 +1,15 @@
 # Android-GL-Test
 
+
 ### 필요한 기능
 * On-screen rendering과 동시에 encoding
+  * EGLConfig에서 EGL_RECORDING_ANDROID를 1로 설정하면 eglSwapBuffers()에서 encoder에 프레임을 바로 feed 가능
 * Off-screen encoding 중에 앱이 background로 내려가도 문제없이 완료
 * On-screen rendering과 동시에 Off-screen encoding (정말 필요할까?)
+
+
+### 해결 방법
+* 
 
 
 ### 하고 싶은 것들
