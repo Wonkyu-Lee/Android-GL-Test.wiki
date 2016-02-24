@@ -12,3 +12,9 @@
  * SurfaceTexture가 available해지면, 
 
 * Off-screen rendering
+
+```java
+int getString() {
+    return 1;
+}
+```
