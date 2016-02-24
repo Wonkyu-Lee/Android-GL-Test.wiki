@@ -59,3 +59,90 @@
 * Texture에 rendering한 것을 encoding
   * Texture를 encoder input으로 넣는 api 확인
   * Texture를 encoder에서 제공하는 input surface에 drawing하면 buffer swap할 때 자동으로 encoder에 feed됨
+
+
+```java
+public class Renderer {
+    private RendererHandler mHandler;
+    private final Object mStateFence = new Object();
+
+    private enum State {
+        NOT_READY,
+        RUNNING,
+        STOPPING,
+    }
+
+    private State mState = State.NOT_READY;
+
+    public void start() {
+        synchronized (mStateFence) {
+            if (mState != State.NOT_READY)
+                return;
+
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    initializeAndRun();
+                }
+            }).start();
+
+            while (mState != State.RUNNING) {
+                try {
+                    mStateFence.wait();
+                } catch (InterruptedException e) {
+                    // ignore
+                }
+            }
+        }
+    }
+
+    private void initializeAndRun() {
+        Looper.prepare();
+
+        synchronized (mStateFence) {
+            mHandler = new RendererHandler();
+            mState = State.RUNNING;
+            mStateFence.notify();
+        }
+
+        Looper.loop();
+
+        synchronized (mStateFence) {
+            mHandler = null;
+            mState = State.NOT_READY;
+        }
+    }
+
+    public void stop() {
+        synchronized (mStateFence) {
+            if (mState != State.RUNNING)
+                return;
+
+            mState = State.STOPPING;
+        }
+
+        mHandler.post(new Runnable() {
+            @Override
+            public void run() {
+                Looper.myLooper().quit();
+            }
+        });
+    }
+
+    public void queueEvent(Runnable r) {
+        synchronized (mStateFence) {
+            if (mState != State.RUNNING)
+                return;
+        }
+
+        mHandler.post(r);
+    }
+
+    public class RendererHandler extends Handler {
+        @Override
+        public void handleMessage(Message msg) {
+            super.handleMessage(msg);
+        }
+    }
+}
+```
