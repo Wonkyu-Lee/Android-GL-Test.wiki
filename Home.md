@@ -55,14 +55,14 @@
   * 방법 2: FBO 사용해서 texture에 한 번 그리고 여러 surface에서 사용
   * 방법 3: drawing surface에 그리고, encoding surface에 blit (GLES3에서만 가능)
 
-## Encoding input surface
+### Encoding input surface
 * Texture에 rendering한 것을 encoding
   * Texture를 encoder input으로 넣는 api 확인
   * Texture를 encoder에서 제공하는 input surface에 drawing하면 buffer swap할 때 자동으로 encoder에 feed됨
 
-### Implementation
+## Implementation
 
-## Renderer
+### Renderer
 ```java
 public class Renderer {
     private RendererHandler mHandler;
