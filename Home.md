@@ -6,7 +6,6 @@
 * Off-screen encoding 중에 앱이 background로 내려가도 문제없이 완료
 * On-screen rendering과 동시에 Off-screen encoding (정말 필요할까?)
 
-
 ### Idea
 * 리소스 중복 로딩을 막기 위해 EGLContext 하나로 EGLSurface 여러 개를 rendering
 * EGLContext에 대한 동기화 문제를 해결하기 위해 Render thread가 전체 drawing을 담당
@@ -55,3 +54,8 @@
   * 방법 1: 두 번 그리기
   * 방법 2: FBO 사용해서 texture에 한 번 그리고 여러 surface에서 사용
   * 방법 3: drawing surface에 그리고, encoding surface에 blit (GLES3에서만 가능)
+
+## Encoding input surface
+* Texture에 rendering한 것을 encoding
+  * Texture를 encoder input으로 넣는 api 확인
+  * Texture를 encoder에서 제공하는 input surface에 drawing하면 buffer swap할 때 자동으로 encoder에 feed됨
