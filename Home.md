@@ -60,7 +60,11 @@
   * Texture를 encoder input으로 넣는 api 확인
   * Texture를 encoder에서 제공하는 input surface에 drawing하면 buffer swap할 때 자동으로 encoder에 feed됨
 
+
+
+
 ## Implementation
+
 
 ### Renderer
 ```java
