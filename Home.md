@@ -62,8 +62,8 @@
 
 ## Implementation
 ### TODO list
-- [ ] Renderer thread 구현
-- [ ] 여러 TextureView에서 Renderer thread 이용
+- [x] Renderer thread 구현
+- [x] 여러 TextureView에서 Renderer thread 이용
 - [ ] On-screen encoding 구현
 - [ ] Off-screen encoding을 background thread에서 돌리기
 
