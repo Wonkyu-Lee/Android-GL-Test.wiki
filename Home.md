@@ -1,10 +1,7 @@
-# Android-GL-Test
-
-
 ### 필요한 기능
-* On-screen rendering과 동시에 encoding
-* Off-screen encoding 중에 앱이 background로 내려가도 문제없이 완료
-* On-screen rendering과 동시에 Off-screen encoding (정말 필요할까?)
+* 동일한 thread에서 On-screen rendering과 동시에 encoding
+* On-screen rendering하면서 다른 thread에서 encoding (정말 필요할까?)
+* Encoding 중에 앱이 background로 내려가도 문제 없이 완료
 
 ### Idea
 * 리소스 중복 로딩을 막기 위해 EGLContext 하나로 EGLSurface 여러 개를 rendering
@@ -64,91 +61,23 @@
 
 
 ## Implementation
-
+### TODO list
+- [ ] Renderer thread 구현
+- [ ] 여러 TextureView에서 Renderer thread 이용
+- [ ] On-screen encoding 구현
+- [ ] Off-screen encoding을 background thread에서 돌리기
 
 ### Renderer
-```java
-public class Renderer {
-    private RendererHandler mHandler;
-    private final Object mStateFence = new Object();
 
-    private enum State {
-        NOT_READY,
-        RUNNING,
-        STOPPING,
-    }
 
-    private State mState = State.NOT_READY;
-
-    public void start() {
-        synchronized (mStateFence) {
-            if (mState != State.NOT_READY)
-                return;
-
-            new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    initializeAndRun();
-                }
-            }).start();
-
-            while (mState != State.RUNNING) {
-                try {
-                    mStateFence.wait();
-                } catch (InterruptedException e) {
-                    // ignore
-                }
-            }
-        }
-    }
-
-    private void initializeAndRun() {
-        Looper.prepare();
-
-        synchronized (mStateFence) {
-            mHandler = new RendererHandler();
-            mState = State.RUNNING;
-            mStateFence.notify();
-        }
-
-        Looper.loop();
-
-        synchronized (mStateFence) {
-            mHandler = null;
-            mState = State.NOT_READY;
-        }
-    }
-
-    public void stop() {
-        synchronized (mStateFence) {
-            if (mState != State.RUNNING)
-                return;
-
-            mState = State.STOPPING;
-        }
-
-        mHandler.post(new Runnable() {
-            @Override
-            public void run() {
-                Looper.myLooper().quit();
-            }
-        });
-    }
-
-    public void queueEvent(Runnable r) {
-        synchronized (mStateFence) {
-            if (mState != State.RUNNING)
-                return;
-        }
-
-        mHandler.post(r);
-    }
-
-    public class RendererHandler extends Handler {
-        @Override
-        public void handleMessage(Message msg) {
-            super.handleMessage(msg);
-        }
-    }
-}
-```
+## References
+* [Sharing OpenGL textures across multiple threads]
+  (https://groups.google.com/forum/#!topic/android-platform/qZMe9hpWSMU)
+* [How to replace GLSurfaceView with TextureView in Android Ice Cream Sandwich?]
+  (https://groups.google.com/forum/?fromgroups=#!topic/android-developers/U5RXFGpAHPE%5B1-25%5D)
+* [좋은 뷰, 나쁜 뷰, 이상한 뷰]
+  (http://www.slideshare.net/dalinaum/ss-16251370)
+  * [카메라 프리뷰 띄우기]
+    (http://androidhuman.com/308)
+  * [TextureView demo]
+    (http://dalinaum-kr.tumblr.com/post/47098978138/textureview)
