@@ -12,6 +12,7 @@
 - EGL을 wrapping해서 error를 exception으로 변경 (꼭 필요할까?)
 
 ## GlServer
+- EGLContext 하나를 가짐
 - EGLSurface에 대한 렌더링 요청을 처리함
 
 ## GlView
@@ -26,3 +27,4 @@
 
 ## GlEncoder
 - Gl로 그린 Surface를 encoding하여 gif, mp4를 출력
+- Encoder로부터 surface를 할당받고, GlServer에 drawing을 요청하여 그림
