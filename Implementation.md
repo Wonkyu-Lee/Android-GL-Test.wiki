@@ -15,6 +15,7 @@
 - EGLSurface에 대한 렌더링 요청을 처리함
 
 ## GlView
+- TextureView를 extend하여 구현
 - Native surface를 할당받고, GlServer에게 drawing을 요청함
 - Surface event를 핸들링 함
 - Renderer를 가짐
@@ -22,5 +23,6 @@
   - onSurfaceResized(int width, int height)
   - onDrawFrame()
   - onSurfaceDestroyed()
+
 ## GlEncoder
-- 
+- Gl로 그린 Surface를 encoding하여 gif, mp4를 출력
