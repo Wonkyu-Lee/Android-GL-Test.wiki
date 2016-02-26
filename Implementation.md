@@ -18,6 +18,9 @@
 - Native surface를 할당받고, GlServer에게 drawing을 요청함
 - Surface event를 핸들링 함
 - Renderer를 가짐
-
+  - onSurfaceInitialized()
+  - onSurfaceResized(int width, int height)
+  - onDrawFrame()
+  - onSurfaceDestroyed()
 ## GlEncoder
 - 
